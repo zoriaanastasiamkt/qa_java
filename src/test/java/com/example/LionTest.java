@@ -1,8 +1,10 @@
 package com.example;
+
+import com.example.Feline;
+import com.example.Lion;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.MockitoJUnitRunner;
 import java.util.List;
 import static org.junit.Assert.*;
@@ -12,52 +14,53 @@ import static org.mockito.Mockito.*;
 public class LionTest {
 
     @Mock
-    private Animal animalMock;
+    private Feline felineMock;
 
     @Test
-    public void testGetKittens_Feline() throws Exception {
-        Feline felineMock = Mockito.mock(Feline.class);
+    public void testGetKittensReturnsExpectedCount() throws Exception {
         when(felineMock.getKittens()).thenReturn(3);
-
         Lion lion = new Lion("Самец", felineMock);
         assertEquals(3, lion.getKittens());
+    }
+
+    @Test
+    public void testGetKittensCallsFelineGetKittens() throws Exception {
+        Lion lion = new Lion("Самец", felineMock);
+        lion.getKittens();
         verify(felineMock).getKittens();
     }
 
     @Test
-    public void testGetKittens_NonFeline_ReturnsZero() throws Exception {
-        Animal nonFelineMock = Mockito.mock(Animal.class);
-        Lion lion = new Lion("Самец", nonFelineMock);
-
-        assertEquals(0, lion.getKittens());
-    }
-
-    @Test
-    public void testDoesHaveMane_Male() throws Exception {
-        Lion lion = new Lion("Самец", animalMock);
+    public void testDoesHaveManeMale() throws Exception {
+        Lion lion = new Lion("Самец", felineMock);
         assertTrue(lion.doesHaveMane());
     }
 
     @Test
-    public void testDoesHaveMane_Female() throws Exception {
-        Lion lion = new Lion("Самка", animalMock);
+    public void testDoesHaveManeFemale() throws Exception {
+        Lion lion = new Lion("Самка", felineMock);
         assertFalse(lion.doesHaveMane());
     }
 
     @Test
-    public void testGetFood() throws Exception {
+    public void testGetFoodReturnsExpectedFood() throws Exception {
         List<String> expected = List.of("Зебра");
-        when(animalMock.getFood("Хищник")).thenReturn(expected);
-
-        Lion lion = new Lion("Самец", animalMock);
+        when(felineMock.getFood("Хищник")).thenReturn(expected);
+        Lion lion = new Lion("Самец", felineMock);
         assertEquals(expected, lion.getFood());
-        verify(animalMock).getFood("Хищник");
     }
 
     @Test
-    public void testConstructor_InvalidSex_ThrowsException() {
+    public void testGetFoodCallsFelineGetFood() throws Exception {
+        Lion lion = new Lion("Самец", felineMock);
+        lion.getFood();
+        verify(felineMock).getFood("Хищник");
+    }
+
+    @Test
+    public void testConstructorInvalidSexThrowsException() {
         try {
-            new Lion("Неизвестно", animalMock);
+            new Lion("Неизвестно", felineMock);
             fail("Ожидалось исключение");
         } catch (Exception e) {
             assertTrue(e.getMessage().contains("Используйте допустимые значения пола"));

@@ -1,4 +1,5 @@
 package com.example;
+
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
@@ -9,6 +10,7 @@ import static org.mockito.Mockito.*;
 
 @RunWith(MockitoJUnitRunner.class)
 public class CatTest {
+
     @Mock
     private Feline felineMock;
 
@@ -19,14 +21,18 @@ public class CatTest {
     }
 
     @Test
-    public void testGetFood() throws Exception {
+    public void testGetFoodReturnsExpectedFood() throws Exception {
         Cat cat = new Cat(felineMock);
         List<String> expectedFood = List.of("мышка");
         when(felineMock.eatMeat()).thenReturn(expectedFood);
 
-        List<String> result = cat.getFood();
+        assertEquals(expectedFood, cat.getFood());
+    }
 
-        assertEquals(expectedFood, result);
+    @Test
+    public void testGetFoodCallsEatMeat() throws Exception {
+        Cat cat = new Cat(felineMock);
+        cat.getFood();
         verify(felineMock).eatMeat();
     }
 }

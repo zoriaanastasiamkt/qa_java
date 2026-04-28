@@ -4,9 +4,9 @@ import java.util.List;
 
 public class Lion {
     private boolean hasMane;
-    private final Animal animal;
+    private final Feline feline;
 
-    public Lion(String sex, Animal animal) throws Exception {
+    public Lion(String sex, Feline feline) throws Exception {
         if ("Самец".equals(sex)) {
             this.hasMane = true;
         } else if ("Самка".equals(sex)) {
@@ -14,14 +14,11 @@ public class Lion {
         } else {
             throw new Exception("Используйте допустимые значения пола животного - самец или самка");
         }
-        this.animal = animal;
+        this.feline = feline;
     }
 
     public int getKittens() {
-        if (animal instanceof Feline) {
-            return ((Feline) animal).getKittens();
-        }
-        return 0;
+        return feline.getKittens();
     }
 
     public boolean doesHaveMane() {
@@ -29,6 +26,6 @@ public class Lion {
     }
 
     public List<String> getFood() throws Exception {
-        return animal.getFood("Хищник");
+        return feline.getFood("Хищник");
     }
 }

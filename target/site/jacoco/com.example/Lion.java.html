@@ -4,9 +4,9 @@ import java.util.List;
 
 public class Lion {
     private boolean hasMane;
-    private final Animal animal;
+    private final Feline feline;
 
-<span class="fc" id="L9">    public Lion(String sex, Animal animal) throws Exception {</span>
+<span class="fc" id="L9">    public Lion(String sex, Feline feline) throws Exception {</span>
 <span class="fc bfc" id="L10" title="All 2 branches covered.">        if (&quot;Самец&quot;.equals(sex)) {</span>
 <span class="fc" id="L11">            this.hasMane = true;</span>
 <span class="fc bfc" id="L12" title="All 2 branches covered.">        } else if (&quot;Самка&quot;.equals(sex)) {</span>
@@ -14,22 +14,19 @@ public class Lion {
         } else {
 <span class="fc" id="L15">            throw new Exception(&quot;Используйте допустимые значения пола животного - самец или самка&quot;);</span>
         }
-<span class="fc" id="L17">        this.animal = animal;</span>
+<span class="fc" id="L17">        this.feline = feline;</span>
 <span class="fc" id="L18">    }</span>
 
     public int getKittens() {
-<span class="fc bfc" id="L21" title="All 2 branches covered.">        if (animal instanceof Feline) {</span>
-<span class="fc" id="L22">            return ((Feline) animal).getKittens();</span>
-        }
-<span class="fc" id="L24">        return 0;</span>
+<span class="fc" id="L21">        return feline.getKittens();</span>
     }
 
     public boolean doesHaveMane() {
-<span class="fc" id="L28">        return hasMane;</span>
+<span class="fc" id="L25">        return hasMane;</span>
     }
 
     public List&lt;String&gt; getFood() throws Exception {
-<span class="fc" id="L32">        return animal.getFood(&quot;Хищник&quot;);</span>
+<span class="fc" id="L29">        return feline.getFood(&quot;Хищник&quot;);</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
